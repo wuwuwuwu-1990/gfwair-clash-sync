@@ -3,6 +3,7 @@
 GFWAirPort → Clash 订阅链接抓取器（GitHub Actions 版）
 
 流程: 发现/使用面板地址 → 登录 → 解析订阅链接 → AES 加密 → docs/sub.enc.json
+      → 顺带抓订阅正文(YAML) → 加密 → docs/sub.full.enc.json（供本机中继直供 Clash）
 敏感信息全部来自环境变量（GitHub Secrets），不落盘、不进日志。
 
 必填环境变量:
@@ -501,6 +502,16 @@ def main():
 
     log(f"[4] 成功: {mask_url(sub)}  (适配器={ok_kind})")
 
+    # [4.5] 抓订阅正文（Clash YAML）：本机网络访问不了机场域名，改由 Actions 在境外代抓一份，
+    #       加密后写入 docs/sub.full.enc.json；本机中继解密后直接喂给 Clash，不再依赖机场域名可达
+    yaml_text = ""
+    rb = fetch(s, sub, headers={"User-Agent": "clash-verge/v2.0.0", "Accept": "*/*"})
+    if rb is not None and rb.status_code == 200 and looks_like_sub(rb):
+        yaml_text = rb.text or ""
+        log(f"[4.5] 订阅正文已抓到: {len(yaml_text)} 字符")
+    else:
+        log("[4.5] ! 未能抓到订阅正文（旧 sub.full.enc.json 保持不变）")
+
     blob = encrypt_payload(enc_pwd, {
         "sub": sub,
         "kind": ok_kind,
@@ -511,6 +522,18 @@ def main():
     with open(os.path.join(out_dir, "sub.enc.json"), "w", encoding="utf-8") as f:
         json.dump(blob, f, ensure_ascii=False, indent=2)
     log(f"[5] 已写入 {out_dir}/sub.enc.json（AES-256-GCM 加密，updated={blob['updated']}）")
+
+    if yaml_text:
+        full_blob = encrypt_payload(enc_pwd, {
+            "yaml": yaml_text,
+            "sub": sub,
+            "kind": ok_kind,
+            "fetched_at": datetime.now(CST).isoformat(timespec="seconds"),
+        })
+        with open(os.path.join(out_dir, "sub.full.enc.json"), "w", encoding="utf-8") as f:
+            json.dump(full_blob, f, ensure_ascii=False, indent=2)
+        log(f"[6] 已写入 {out_dir}/sub.full.enc.json（正文 {len(yaml_text)} 字符，AES-256-GCM 加密）")
+
     write_status(out_dir, True, f"抓取成功（{ok_kind}）", blob["updated"])
     return 0
 
