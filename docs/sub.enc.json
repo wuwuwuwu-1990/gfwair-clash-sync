@@ -3,9 +3,9 @@
   "alg": "AES-GCM",
   "kdf": "PBKDF2-SHA256",
   "iter": 210000,
-  "salt": "Mw18mjIBPHapGDDWk6oJmg==",
-  "iv": "V6ab+obP83DABB+M",
-  "ct": "gQuC74+Vyng8rI1SQj2Vg3mCpaleh9/ImITPLGElt7q14kOH8x2EuSqUMa1IcKDgMDfeG07KEJUAj8TadlbE09kAqCzb5bgzfPyq88PgPk8E2rlp15lTHNPVjDaURntVA4QGAfBVEKHKzDRR65Y34RFaM9cFd5e9xnMO1WRT+dN7ZjkpcoVAzh1aCAUblY8AS448UviH9EHEihP6k8+PI0RtjY6fcotVQtEoExHT/9uYjpHvMLd8PfBgtXrBWmFx3/amaUFKMGWV4P3C7mSSBhPwZ/wa95A/l592Kn7ibw==",
-  "updated": "2027-01-01T11:38:23+08:00",
+  "salt": "aycKY/W1rpcrAtBeN2Cmqg==",
+  "iv": "cHXvW2s3YNYCFNZf",
+  "ct": "8nA/W0OJrBaM6m9nF9M/MzCsKnfWwwZNE+iu8WXM9bS/Qy7s0yNnEkNOCqRfbazrI2MnMF743hBz0YHSVLUjkB+wh3DMLCQ5kVrIzTyjt/rjBhV4pMQcw+V7xGqcTq3nBOLywtMc+isAM2QB5TEZk4dvPg3EJF7WGgG9FlU0451XsvnwrjBi5rJ/dx4mvypvW7B7BC2MsVg7tFssFAZE/OY/AVKZeHC/KWgpawxDr7M4j2+VwVjymXlK8JQ9PSTSkCK93Ey9kfnHkO1FzjzIIieu+Wu0Pl2y3AUvniTsTg==",
+  "updated": "2027-01-02T11:12:55+08:00",
   "by": "gfwair-clash-sync"
 }
